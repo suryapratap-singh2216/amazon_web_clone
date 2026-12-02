@@ -17,7 +17,7 @@
 
 }
 .logo {
-    background-image: url("a--logo.jpeg");
+    background-image: url("images\a--logo.jpeg");
     background-size: cover;
     width: 100px;
     height: 50px;
@@ -144,7 +144,7 @@ span {
 
 }
 .hero-image {
-    background-image: url("hero-image..jpeg");
+    background-image: url("images\hero-image..jpeg");
     background-size: cover;
     width:80%;
     height:80%;
@@ -192,7 +192,7 @@ span {
     padding-right: 10px;
 }
 .image1-box {
-    background-image: url("box2-image.jpeg");
+    background-image: url("images\box2-image.jpeg");
     background-size: cover;
     height: 85%;
     padding-top: 5px ;
@@ -209,7 +209,7 @@ span {
     padding-right: 10px;
 }
 .image2-box {
-    background-image: url("box2-image2.jpeg");
+    background-image: url("images\box2-image2.jpeg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
@@ -225,7 +225,7 @@ span {
 
 }
 .image3-box {
-    background-image: url("box3-image.jpeg");
+    background-image: url("images\box3-image.jpeg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
@@ -240,7 +240,7 @@ span {
     padding-right: 10px;
 }
 .image4-box {
-    background-image: url("image4-box.jpeg");
+    background-image: url("C:\Users\yashr\OneDrive\Documents\project.css\images\image4-box.jpeg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
@@ -287,7 +287,7 @@ ul a {
     align-items: center;
 }
 .a-logo {
-    background-image: url("amazn\,logo.jpeg");
+    background-image: url("images\amazn\,logo.jpeg");
     background-size: cover;
     width: 100px;
     height: 50px;
