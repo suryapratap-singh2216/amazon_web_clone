@@ -49,7 +49,6 @@
 /* box3 */
 .nav-search {
     display: flex;
-
 }
 .search-input {
     width: 550px;
@@ -240,7 +239,7 @@ span {
     padding-right: 10px;
 }
 .image4-box {
-    background-image: url("C:\Users\yashr\OneDrive\Documents\project.css\images\image4-box.jpeg");
+    background-image: url("images\image4-box.jpeg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
