@@ -59,7 +59,7 @@
 }
 .search-icon {
     color: #0f1111;
-    background-color: rgb(216, 173, 17);
+    background-color: rgb(230, 185, 20);
     height: 45px;
     width: 45px;
     font-size: 20px;
@@ -134,7 +134,7 @@ span {
 }
 /* main content */
 .hero-main { 
-    background-color: #1789FC;
+    background-color: #1287fc;
     height: 400px;
     width: 100%;
     padding-top: 40px;
