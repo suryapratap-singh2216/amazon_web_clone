@@ -191,7 +191,7 @@ span {
     padding-right: 10px;
 }
 .image1-box {
-    background-image: url("images/amazon.jpg");
+    background-image: url("images/amazon1.jpg");
     background-size: cover;
     height: 85%;
     padding-top: 5px ;
@@ -224,7 +224,7 @@ span {
 
 }
 .image3-box {
-    background-image: url("images/box3-image.jpeg");
+    background-image: url("images/a2.jpg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
@@ -239,7 +239,7 @@ span {
     padding-right: 10px;
 }
 .image4-box {
-    background-image: url("images/image4-box.jpeg");
+    background-image: url("images/amazon3.jpg");
     background-size: cover;
     height: 85%;
     padding-top: 5px;
