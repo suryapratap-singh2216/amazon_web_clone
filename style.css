@@ -46,6 +46,7 @@
     
 }
 
+
 /* box3 */
 .nav-search {
     display: flex;
@@ -177,6 +178,10 @@ span {
     display: flex;
     justify-content: space-evenly;
     padding-top: 15px;
+}
+
+.box:hover{
+    transform: scale(0.9);
 }
 .box {
 
