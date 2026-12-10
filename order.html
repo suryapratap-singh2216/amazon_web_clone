@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="orders.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background: #131921;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+header h2 {
+    margin-right: auto;
+    color: #ffb84d;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Navigation */
+
+.order-nav {
+    display: flex;
+    gap: 30px;
+    background: white;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.order-nav a {
+    color: #176b87;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.order-nav a:hover {
+    color: #e99b16;
+}
+
+/* Sections */
+
+section {
+    margin-bottom: 35px;
+}
+
+section h2 {
+    margin-bottom: 18px;
+}
+
+/* Order Card */
+
+.order-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.order-info {
+    display: inline-block;
+    margin-right: 55px;
+    margin-bottom: 20px;
+}
+
+.order-info p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+/* Product */
+
+.product {
+    display: flex;
+    gap: 25px;
+    border-top: 1px solid #ddd;
+    padding-top: 22px;
+    align-items: center;
+}
+
+.product img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+}
+
+.product p {
+    margin: 7px 0;
+    color: #555;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #ffd814;
+    border: 1px solid #f0c14b;
+    padding: 11px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f3c000;
+}
+
+.secondary {
+    background: white;
+    border: 1px solid #aaa;
+}
+
+/* Other Cards */
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.info-card p {
+    margin: 12px 0;
+    color: #666;
+}
+
+.info-card a {
+    color: #16718c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.refund-status {
+    color: green;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background: #131921;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    display: inline-block;
+    color: white;
+    margin-top: 12px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .order-info {
+        margin-right: 18px;
+    }
+
+    .product {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .product img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .order-nav {
+        gap: 15px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>My Amazon</h2>
+        <a href="index.html">Home</a>
+        <a href="index.html">Continue Shopping</a>
+    </header>
+
+    <main class="container">
+
+        <h1>Your Orders</h1>
+        <p class="subtitle">Manage your orders, returns and refunds.</p>
+
+        <!-- Navigation -->
+        <nav class="order-nav">
+            <a href="#orders">Your Orders</a>
+            <a href="#returns">Returns</a>
+            <a href="#refunds">Refunds</a>
+            <a href="#support">Help & Support</a>
+        </nav>
+
+        <!-- Order History -->
+        <section id="orders">
+            <h2>Order History</h2>
+
+            <div class="order-card">
+
+                <div class="order-info">
+                    <p>ORDER PLACED</p>
+                    <h4>10 December 2026</h4>
+                </div>
+
+                <div class="order-info">
+                    <p>ORDER ID</p>
+                    <h4>#ORD123456</h4>
+                </div>
+
+                <div class="order-info">
+                    <p>TOTAL</p>
+                    <h4>₹1,499</h4>
+                </div>
+
+                <span class="status">Delivered</span>
+
+                <div class="product">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTekNEc_pNorurlQmJySqmENHJpyMYL6NuotbwBiR_Z8g&s=10" alt="Headphones">
+
+                    <div>
+                        <h3>Wireless Headphones</h3>
+                        <p>Colour: Black</p>
+                        <p>Quantity: 1</p>
+                        <p class="price">₹1,499</p>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button>Track Order</button>
+                    <button class="secondary">Return Item</button>
+                    <button class="secondary">View Details</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Returns -->
+        <section id="returns">
+            <h2>Returns & Replacements</h2>
+
+            <div class="info-card">
+                <h3>Easy Returns</h3>
+                <p>Return or replace eligible products easily.</p>
+                <a href="#orders">View Your Orders</a>
+            </div>
+        </section>
+
+        <!-- Refunds -->
+        <section id="refunds">
+            <h2>Refund Status</h2>
+
+            <div class="info-card">
+                <h3>Refund Information</h3>
+                <p>Check the status of your refund requests.</p>
+                <span class="refund-status">No Pending Refunds</span>
+            </div>
+        </section>
+
+        <!-- Customer Support -->
+        <section id="support">
+            <h2>Help & Support</h2>
+
+            <div class="info-card">
+                <h3>Need Help With Your Order?</h3>
+                <p>Our customer support team is here to help you.</p>
+                <a href="mailto:support@example.com">
+                    Contact Customer Support
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My Amazon | All Rights Reserved</p>
+        <a href="index.html">Back to Home</a>
+    </footer>
+
+</body>
+</html>
