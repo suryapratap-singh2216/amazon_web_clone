@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Service &amp; Complaints — Amazon.in</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="complaint">
+
+  <!-- Shared Amazon Header -->
+  <header class="amz-header">
+    <nav class="amz-navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="amz-nav-box amz-nav-logo" aria-label="Amazon Home">
+        <img src="images/a--logo.jpeg" alt="Amazon" class="amz-logo-img">
+        <span class="amz-logo-in">.in</span>
+      </a>
+
+      <button type="button" class="amz-nav-box amz-nav-deliver" data-open-location>
+        <span class="amz-deliver-top">Deliver to</span>
+        <span class="amz-deliver-bottom">
+          <i class="fa-solid fa-location-dot"></i>
+          <span data-location-text>India 462001</span>
+        </span>
+      </button>
+
+      <div class="amz-search-wrap">
+        <form id="amz-search-form" class="amz-search-form" role="search">
+          <select id="amz-search-category" class="amz-search-select" aria-label="Search department">
+            <option value="All">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Gifts &amp; Toys">Gifts &amp; Toys</option>
+          </select>
+          <input id="amz-search-input" class="amz-search-input" type="search" placeholder="Search Amazon.in" autocomplete="off">
+          <button type="submit" class="amz-search-btn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <div id="amz-search-suggestions" class="amz-search-suggestions"></div>
+      </div>
+
+      <div class="amz-nav-box amz-nav-lang">
+        <span aria-hidden="true">🇮🇳</span>
+        <span>EN</span>
+      </div>
+
+      <div class="amz-account-wrap">
+        <a href="signin.html" class="amz-nav-box">
+          <span class="amz-nav-kicker" data-user-greeting>Hello, sign in</span>
+          <span class="amz-nav-strong">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+        </a>
+        <div class="amz-account-popover">
+          <div data-account-action></div>
+          <div class="amz-pop-links">
+            <a href="order.html">Your Orders</a>
+            <a href="cart.html">Your Shopping Cart</a>
+            <a href="complaint.html">Customer Service &amp; Complaints</a>
+            <a href="deals.html">Today's Deals</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="order.html" class="amz-nav-box">
+        <span class="amz-nav-kicker">Returns</span>
+        <span class="amz-nav-strong">&amp; Orders</span>
+      </a>
+
+      <a href="cart.html" class="amz-nav-box amz-cart-link" aria-label="Shopping Cart">
+        <span class="amz-cart-icon-wrap">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="amz-cart-badge" data-cart-count>0</span>
+        </span>
+        <span class="amz-nav-strong">Cart</span>
+      </a>
+    </nav>
+
+    <div class="amz-subnav">
+      <div class="amz-subnav-left">
+        <button type="button" class="amz-subnav-all" data-open-drawer>
+          <i class="fa-solid fa-bars"></i> All
+        </button>
+        <div class="amz-subnav-links">
+          <a href="deals.html">Today's Deals</a>
+          <a href="deals.html?cat=Fashion">Fashion</a>
+          <a href="deals.html?cat=Electronics">Electronics</a>
+          <a href="deals.html?cat=Home+%26+Kitchen">Home &amp; Kitchen</a>
+          <a href="deals.html?cat=Gaming">Gaming</a>
+          <a href="deals.html?cat=Beauty">Beauty</a>
+          <a href="complaint.html" class="active">Customer Service</a>
+          <a href="complaint.html#file-complaint">File a Complaint</a>
+          <a href="order.html">Your Orders</a>
+        </div>
+      </div>
+      <a href="deals.html?cat=Electronics" class="amz-subnav-right">Shop Great Deals in Electronics</a>
+    </div>
+  </header>
+
+  <!-- Customer Service Hero Banner -->
+  <section class="amz-cs-hero">
+    <div class="amz-cs-hero-inner">
+      <h1>Welcome to Amazon Customer Service</h1>
+      <p>What would you like help with today? File a complaint, track support tickets, or resolve order issues fast.</p>
+      <div class="amz-cs-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="amz-help-search" type="search" placeholder="Search help topics (e.g. refund, damaged item, late delivery)...">
+      </div>
+    </div>
+  </section>
+
+  <main class="amz-cs-container">
+    <!-- Quick Topic Cards -->
+    <section aria-label="Quick Help Categories">
+      <h2 class="amz-mt-8" style="margin-bottom: 14px;">What can we help you with?</h2>
+      <div class="amz-cs-topics">
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Late / Missing Delivery">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-truck-fast"></i></span>
+          <div>
+            <h3>A delivery, order or return</h3>
+            <p>Late shipment, missing package, or pickup slot help</p>
+          </div>
+        </button>
+
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Damaged Product">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-box-open"></i></span>
+          <div>
+            <h3>Damaged or broken item</h3>
+            <p>Request an instant replacement or damaged return</p>
+          </div>
+        </button>
+
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Refund Not Received">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+          <div>
+            <h3>Refund status &amp; missing money</h3>
+            <p>Track pending bank/UPI refunds or Amazon Pay credit</p>
+          </div>
+        </button>
+
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Payment / Double Charge">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-credit-card"></i></span>
+          <div>
+            <h3>Payment, UPI or card charge</h3>
+            <p>Fix failed payments, double debits, or promo codes</p>
+          </div>
+        </button>
+
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Account / Sign-In Problem">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-user-shield"></i></span>
+          <div>
+            <h3>Prime &amp; account security</h3>
+            <p>Sign-in issues, password help, or Prime membership</p>
+          </div>
+        </button>
+
+        <button type="button" class="amz-cs-topic-card" data-topic-category="Seller / Counterfeit Report">
+          <span class="amz-cs-topic-icon"><i class="fa-solid fa-flag"></i></span>
+          <div>
+            <h3>Report seller or wrong item</h3>
+            <p>Wrong item delivered or seller quality complaint</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Two-Column Complaint Form & Ticket Tracker -->
+    <section id="file-complaint" class="amz-cs-workspace" aria-label="Submit and Track Complaints">
+      <div class="amz-cs-panel">
+        <h2>File a Complaint</h2>
+        <p class="amz-muted small" style="margin-bottom: 14px;">Our support team responds to priority complaints within 2 hours.</p>
+
+        <form id="amz-complaint-form" class="amz-form-stack">
+          <label for="cmp-order">
+            Related Order
+            <select id="cmp-order"></select>
+          </label>
+
+          <label for="cmp-category">
+            Complaint Category
+            <select id="cmp-category" required>
+              <option value="Late / Missing Delivery">Late / Missing Delivery</option>
+              <option value="Damaged Product">Damaged Product</option>
+              <option value="Wrong Item Received">Wrong Item Received</option>
+              <option value="Refund Not Received">Refund Not Received</option>
+              <option value="Payment / Double Charge">Payment / Double Charge</option>
+              <option value="Account / Sign-In Problem">Account / Sign-In Problem</option>
+              <option value="Seller / Counterfeit Report">Seller / Counterfeit Report</option>
+            </select>
+          </label>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <label for="cmp-priority">
+              Priority Level
+              <select id="cmp-priority">
+                <option value="Normal">Normal</option>
+                <option value="High">High (Urgent)</option>
+                <option value="Critical">Critical (Payment/Safety)</option>
+              </select>
+            </label>
+
+            <label for="cmp-resolution">
+              Preferred Resolution
+              <select id="cmp-resolution">
+                <option value="Full Refund">Full Refund</option>
+                <option value="Instant Replacement">Instant Replacement</option>
+                <option value="Callback from Support">Callback from Support</option>
+                <option value="Account Assistance">Account Assistance</option>
+              </select>
+            </label>
+          </div>
+
+          <label for="cmp-subject">
+            Subject / Issue Summary
+            <input id="cmp-subject" type="text" placeholder="e.g. Headphones arrived with torn outer box" required>
+          </label>
+
+          <label for="cmp-desc">
+            Describe Your Issue
+            <textarea id="cmp-desc" rows="4" placeholder="Share order details, dates, or what went wrong so we can resolve this quickly..." required></textarea>
+          </label>
+
+          <label for="cmp-file">
+            Attach Photo Evidence (Optional)
+            <input id="cmp-file" type="file" accept="image/*,.pdf">
+            <div id="cmp-file-preview"></div>
+          </label>
+
+          <button type="submit" class="amz-btn-primary amz-btn-full amz-mt-8" style="padding: 10px;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Complaint Ticket
+          </button>
+        </form>
+      </div>
+
+      <div class="amz-cs-panel">
+        <div class="amz-tickets-head">
+          <div>
+            <h2>Your Complaint Tickets</h2>
+            <p class="amz-muted small">Track live updates or add follow-ups</p>
+          </div>
+          <div class="amz-ticket-filters">
+            <button type="button" class="amz-ticket-filter-btn active" data-ticket-filter="All">All</button>
+            <button type="button" class="amz-ticket-filter-btn" data-ticket-filter="Open">Open</button>
+            <button type="button" class="amz-ticket-filter-btn" data-ticket-filter="In Review">In Review</button>
+            <button type="button" class="amz-ticket-filter-btn" data-ticket-filter="Resolved">Resolved</button>
+          </div>
+        </div>
+
+        <div id="amz-tickets-list" class="amz-tickets-list"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="amz-faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Help Questions</h2>
+
+      <div class="amz-faq-item open">
+        <button type="button" class="amz-faq-q">
+          <span>Where is my package and how do I track my delivery?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="amz-faq-a">
+          Visit <a href="order.html">Your Orders</a> and click <strong>Track package</strong> next to any shipment to see real-time transit milestones from packing to doorstep delivery.
+        </div>
+      </div>
+
+      <div class="amz-faq-item">
+        <button type="button" class="amz-faq-q">
+          <span>How long do refunds take after a return or cancellation?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="amz-faq-a">
+          Amazon Pay Balance refunds are processed instantly within 2 hours. UPI and Credit/Debit Card refunds typically reflect within 2–4 business days.
+        </div>
+      </div>
+
+      <div class="amz-faq-item">
+        <button type="button" class="amz-faq-q">
+          <span>What if I received a damaged, defective, or wrong item?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="amz-faq-a">
+          Select the order in the complaint form above, pick <strong>Damaged Product</strong> or <strong>Wrong Item Received</strong>, and choose <strong>Instant Replacement</strong> or <strong>Full Refund</strong>.
+        </div>
+      </div>
+
+      <div class="amz-faq-item">
+        <button type="button" class="amz-faq-q">
+          <span>How do I cancel an unshipped order?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="amz-faq-a">
+          Go to <a href="order.html">Your Orders</a>, locate the order marked <em>Not Yet Shipped</em> or <em>Shipped</em>, and click <strong>Cancel order</strong>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="amz-footer">
+    <div class="amz-footer-top" data-back-to-top role="button" tabindex="0">Back to top</div>
+    <div class="amz-footer-links">
+      <div class="amz-footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="index.html">About Amazon</a>
+        <a href="deals.html">Today's Deals</a>
+        <a href="deals.html?cat=Electronics">Amazon Tech</a>
+        <a href="deals.html?cat=Fashion">Amazon Fashion</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Shop with Us</h4>
+        <a href="cart.html">Your Shopping Cart</a>
+        <a href="order.html">Your Orders</a>
+        <a href="deals.html?cat=Gaming">Gaming Store</a>
+        <a href="deals.html?cat=Beauty">Beauty Store</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Your Account</h4>
+        <a href="signin.html">Sign In</a>
+        <a href="signin.html?mode=register">Create Account</a>
+        <a href="order.html">Returns &amp; Replacements</a>
+        <a href="order.html">Track Package</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="complaint.html">Customer Service</a>
+        <a href="complaint.html#file-complaint">File a Complaint</a>
+        <a href="complaint.html#faq">Refunds &amp; Help FAQ</a>
+        <a href="order.html">Manage Your Orders</a>
+      </div>
+    </div>
+    <div class="amz-footer-mid">
+      <a href="index.html"><img src="images/a--logo.jpeg" alt="Amazon"></a>
+      <span class="amz-footer-pill"><i class="fa-solid fa-globe"></i> English</span>
+      <span class="amz-footer-pill">🇮🇳 India</span>
+    </div>
+    <div class="amz-footer-bottom">
+      <div class="amz-footer-legal-links">
+        <a href="complaint.html">Conditions of Use</a>
+        <a href="complaint.html">Privacy Notice</a>
+        <a href="complaint.html">Consumer Health Data Privacy</a>
+        <a href="complaint.html">Your Ads Privacy Choices</a>
+      </div>
+      <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

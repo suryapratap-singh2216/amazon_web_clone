@@ -1,169 +1,445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>amazon</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="signin.html">
-    <link rel="stylesheet" href="order.html">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon.in — Online Shopping for Electronics, Fashion, Home, Gaming &amp; Beauty</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header class="header">
-        <div class="navbar">
-            <div class="nav-logo border">
-                <div class="logo">
-                </div>
-            </div>
-            <div class="nav-address border">
-                <p class="first">Deliver to</p>
-                <div class="add-icon">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <p class="second">India</p>
-                </div>
-            </div>
-            <div class="nav-search ">
-                <select class="search-select">
-                    <option>all</option>
-                </select>
-                <input placeholder="amazon search" class="search-input">
-                <div class="search-icon">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </div>
-             </div>
-             <!-- add here click botton for sing in -->
-             <div class="sign-in border" onclick="location.href='signin.html'">
-                <p><span>Hello,sign in</span></p>
-                <select class="nav-account"><option>Account & List</option></select>
-             </div>
-             <div class="nav-order border" onclick="location.href='order.html'">
-                <p><span>Returns</span></p>
-                <p class="n-order">& Orders</p>
-             </div>
-             <div class="nav-cart border">
-                <div class="cart-logo">
-                    <i class="fa-solid fa-cart-shopping"></i>
-            
-                </div>
-                <p class="cart-w">cart</p>
-             </div>
-        </div>
-        <div class="panel">
-            <div class="panel-all">
-                <i class="fa-solid fa-bars border"></i>
-                all
+<body data-page="home">
 
-            </div>
-            <div class="panel-opt ">
-                <p class="border">Today's Deals</p>
-                <p class="border">Gifts Cards</p>
-                <p class="border">Sell</p>
-                <p class="border">Registry</p>
-                <p class="border">Prime video</p>
-                <p class="border">Customer Service</p>
-            </div>
-            <div class="panel-deals  border">
-                Shop Deals in Electronics
-            </div>
-            
-        </div>
-    </header>
-    <div class="hero-main">
-        <div class="hero-image">
+  <!-- Primary Amazon Navigation Header -->
+  <header class="amz-header">
+    <nav class="amz-navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="amz-nav-box amz-nav-logo" aria-label="Amazon Home">
+        <img src="images/a--logo.jpeg" alt="Amazon" class="amz-logo-img">
+        <span class="amz-logo-in">.in</span>
+      </a>
 
-        </div>
-        <div class="hero-w">
-            <p>You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery. <a>Click here to go to amazon.in</a>
-</p>
-        </div>
+      <button type="button" class="amz-nav-box amz-nav-deliver" data-open-location>
+        <span class="amz-deliver-top">Deliver to</span>
+        <span class="amz-deliver-bottom">
+          <i class="fa-solid fa-location-dot"></i>
+          <span data-location-text>India 462001</span>
+        </span>
+      </button>
 
+      <div class="amz-search-wrap">
+        <form id="amz-search-form" class="amz-search-form" role="search">
+          <select id="amz-search-category" class="amz-search-select" aria-label="Search department">
+            <option value="All">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Gifts &amp; Toys">Gifts &amp; Toys</option>
+          </select>
+          <input id="amz-search-input" class="amz-search-input" type="search" placeholder="Search Amazon.in — phones, laptops, sneakers, kitchen..." autocomplete="off">
+          <button type="submit" class="amz-search-btn" aria-label="Search Amazon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <div id="amz-search-suggestions" class="amz-search-suggestions"></div>
+      </div>
+
+      <div class="amz-nav-box amz-nav-lang">
+        <span aria-hidden="true">🇮🇳</span>
+        <span>EN</span>
+      </div>
+
+      <div class="amz-account-wrap">
+        <a href="signin.html" class="amz-nav-box">
+          <span class="amz-nav-kicker" data-user-greeting>Hello, sign in</span>
+          <span class="amz-nav-strong">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+        </a>
+        <div class="amz-account-popover">
+          <div data-account-action></div>
+          <div class="amz-pop-links">
+            <a href="order.html">Your Orders</a>
+            <a href="cart.html">Your Shopping Cart</a>
+            <a href="complaint.html">Customer Service &amp; Complaints</a>
+            <a href="deals.html">Today's Deals</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="order.html" class="amz-nav-box">
+        <span class="amz-nav-kicker">Returns</span>
+        <span class="amz-nav-strong">&amp; Orders</span>
+      </a>
+
+      <a href="cart.html" class="amz-nav-box amz-cart-link" aria-label="Shopping Cart">
+        <span class="amz-cart-icon-wrap">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="amz-cart-badge" data-cart-count>0</span>
+        </span>
+        <span class="amz-nav-strong">Cart</span>
+      </a>
+    </nav>
+
+    <div class="amz-subnav">
+      <div class="amz-subnav-left">
+        <button type="button" class="amz-subnav-all" data-open-drawer>
+          <i class="fa-solid fa-bars"></i> All
+        </button>
+        <div class="amz-subnav-links">
+          <a href="deals.html">Today's Deals</a>
+          <a href="deals.html?cat=Electronics">Mobiles &amp; Tech</a>
+          <a href="deals.html?cat=Fashion">Fashion &amp; Sneakers</a>
+          <a href="deals.html?cat=Home+%26+Kitchen">Home &amp; Kitchen</a>
+          <a href="deals.html?cat=Gaming">Gaming</a>
+          <a href="deals.html?cat=Beauty">Beauty</a>
+          <a href="complaint.html">Customer Service</a>
+          <a href="complaint.html#file-complaint">File a Complaint</a>
+          <a href="order.html">Your Orders</a>
+        </div>
+      </div>
+      <a href="deals.html?cat=Electronics" class="amz-subnav-right">
+        Shop Great Deals in Electronics
+      </a>
     </div>
-    <div class="box-content ">
-        <div class="boxes">
-            <div class="box1 box ">
-                <h2>Shop Fassion for Less</h2>
-                <div class="image1-box">
+  </header>
 
-                </div>
-                <p><i>Shop now</i></p>
-            </div>
-            <div class="box2 box">
-                <h2>Get Your Game On</h2>
-                <div class="image2-box"></div>
-                <p><i>Shop Gaming</i></p>
-            </div>
-            <div class="box3 box">
-                <h2>Gifts You Want</h2>
-                <div class="image3-box"></div>
-                <p><i>Shop Now</i></p>
+  <!-- Main Storefront Canvas -->
+  <main class="amz-main-canvas">
 
-            </div>
-            <div class="box4 box">
-
-        
-
-                <h2>Beauty Picks</h2>
-
-                <div class="image4-box"></div>
-                <p><i>Shop Now</i></p>
-            </div>
+    <!-- Widescreen 16:9 Hero Carousel -->
+    <section class="amz-hero-carousel" aria-label="Featured Promotions">
+      <div class="amz-hero-slide active">
+        <img src="images/hero-electronics.jpg" alt="Amazon Electronics & Tech Fest">
+        <div class="amz-hero-overlay">
+          <span class="amz-hero-tag">Great Tech Deals</span>
+          <h1>Upgrade Your Everyday Tech</h1>
+          <p>Up to 50% off laptops, titanium smartphones, ANC headphones, and smartwatches with Prime delivery.</p>
+          <a href="deals.html?cat=Electronics" class="amz-btn-primary">Shop Electronics</a>
         </div>
+      </div>
+
+      <div class="amz-hero-slide">
+        <img src="images/hero-fashion-sale.jpg" alt="Amazon Fashion & Editorial Lifestyle">
+        <div class="amz-hero-overlay">
+          <span class="amz-hero-tag">Amazon Fashion</span>
+          <h2>New Season Streetwear &amp; Handbags</h2>
+          <p>Minimalist white sneakers, structured handbags, sunglasses, and cozy knitwear curated for everyday style.</p>
+          <a href="deals.html?cat=Fashion" class="amz-btn-primary">Explore Fashion</a>
+        </div>
+      </div>
+
+      <div class="amz-hero-slide">
+        <img src="images/hero-home-living.jpg" alt="Modern Home and Kitchen Appliances">
+        <div class="amz-hero-overlay">
+          <span class="amz-hero-tag">Home &amp; Kitchen</span>
+          <h2>Elevate Your Morning Ritual</h2>
+          <p>Barista espresso makers, rapid-boil kettles, and ceramic cookware up to 40% off.</p>
+          <a href="deals.html?cat=Home+%26+Kitchen" class="amz-btn-primary">Shop Home &amp; Kitchen</a>
+        </div>
+      </div>
+
+      <div class="amz-hero-slide">
+        <img src="images/hero-image..jpeg" alt="Everyday Travel & Audio Carry">
+        <div class="amz-hero-overlay">
+          <span class="amz-hero-tag">Everyday Carry</span>
+          <h2>Travel Smart, Stay Connected</h2>
+          <p>Studio headphones, fitness wearables, and leather travel organizers shipped fast to your doorstep.</p>
+          <a href="deals.html" class="amz-btn-primary">Browse All Deals</a>
+        </div>
+      </div>
+
+      <button type="button" id="amz-hero-prev" class="amz-hero-arrow amz-hero-prev" aria-label="Previous Slide">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button type="button" id="amz-hero-next" class="amz-hero-arrow amz-hero-next" aria-label="Next Slide">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div id="amz-hero-dots" class="amz-hero-dots" aria-label="Carousel pagination"></div>
+    </section>
+
+    <!-- Overlapping Amazon Category Grid & Carousels -->
+    <div class="amz-cards-container">
+      <div class="amz-hero-banner-bar">
+        You are on <strong>amazon.in</strong>. Shop millions of products with fast Prime delivery and 24×7 support.
+        <a href="deals.html">Click here to explore Today's Deals</a>
+      </div>
+
+      <!-- Row 1: 4 Classic Amazon Category Cards -->
+      <section class="amz-card-grid-4" aria-label="Top Shopping Categories">
+        <article class="amz-cat-card">
+          <h2>Electronics &amp; Smart Tech</h2>
+          <div class="amz-quad-grid">
+            <a href="deals.html?cat=Electronics" class="amz-quad-item">
+              <img src="images/product-smartphone.jpg" alt="5G Smartphones">
+              <span>5G Smartphones</span>
+            </a>
+            <a href="deals.html?cat=Electronics" class="amz-quad-item">
+              <img src="images/product-laptop.jpg" alt="Creator Laptops">
+              <span>Ultrabook Laptops</span>
+            </a>
+            <a href="deals.html?cat=Electronics" class="amz-quad-item">
+              <img src="images/product-headphones.jpg" alt="Wireless Headphones">
+              <span>ANC Headphones</span>
+            </a>
+            <a href="deals.html?cat=Electronics" class="amz-quad-item">
+              <img src="images/product-smartwatch.jpg" alt="AMOLED Smartwatches">
+              <span>Smartwatches</span>
+            </a>
+          </div>
+          <a href="deals.html?cat=Electronics" class="amz-card-link">See all electronics</a>
+        </article>
+
+        <article class="amz-cat-card">
+          <h2>Refresh Your Style &amp; Sneakers</h2>
+          <div class="amz-quad-grid">
+            <a href="deals.html?cat=Fashion" class="amz-quad-item">
+              <img src="images/product-sneakers.jpg" alt="Running Sneakers">
+              <span>Running Sneakers</span>
+            </a>
+            <a href="deals.html?cat=Fashion" class="amz-quad-item">
+              <img src="images/hero-fashion-sale.jpg" alt="Handbags & Shades">
+              <span>Handbags &amp; Shades</span>
+            </a>
+            <a href="deals.html?cat=Fashion" class="amz-quad-item">
+              <img src="images/box2-image.jpeg" alt="Layers & Dresses">
+              <span>Layers &amp; Dresses</span>
+            </a>
+            <a href="deals.html?cat=Fashion" class="amz-quad-item">
+              <img src="images/product-backpack.jpg" alt="Travel Backpacks">
+              <span>Urban Backpacks</span>
+            </a>
+          </div>
+          <a href="deals.html?cat=Fashion" class="amz-card-link">Explore fashion deals</a>
+        </article>
+
+        <article class="amz-cat-card">
+          <h2>Appliances for Your Home</h2>
+          <img src="images/hero-home-living.jpg" alt="Espresso Machine & Cookware" class="amz-single-img">
+          <a href="deals.html?cat=Home+%26+Kitchen" class="amz-card-link">Shop Home &amp; Kitchen</a>
+        </article>
+
+        <article class="amz-cat-card" id="amz-home-signin-card">
+          <div>
+            <h2>Sign in for your best experience</h2>
+            <p class="amz-muted small amz-mt-8">Track orders, manage returns, save items to cart, and get faster complaint resolution.</p>
+          </div>
+          <div class="amz-mini-order-preview">
+            <a href="signin.html" class="amz-btn-primary amz-btn-full">Sign in securely</a>
+            <a href="signin.html?mode=register" class="amz-btn-secondary amz-btn-full">Create Amazon Account</a>
+          </div>
+          <a href="deals.html" class="amz-card-link">Shop as guest</a>
+        </article>
+      </section>
+
+      <!-- Visual Department Bubble Strip -->
+      <section class="amz-strip-card" aria-label="Shop by Category">
+        <div class="amz-strip-head">
+          <h2>Shop by Department</h2>
+          <a href="deals.html">View all categories</a>
+        </div>
+        <div class="amz-dept-strip">
+          <a href="deals.html?cat=Electronics" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-smartphone.jpg" alt="Mobiles"></span>
+            <span>Mobiles</span>
+          </a>
+          <a href="deals.html?cat=Electronics" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-laptop.jpg" alt="Laptops"></span>
+            <span>Laptops</span>
+          </a>
+          <a href="deals.html?cat=Electronics" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-headphones.jpg" alt="Audio"></span>
+            <span>Headphones</span>
+          </a>
+          <a href="deals.html?cat=Electronics" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-smartwatch.jpg" alt="Smartwatches"></span>
+            <span>Smartwatches</span>
+          </a>
+          <a href="deals.html?cat=Fashion" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-sneakers.jpg" alt="Sneakers"></span>
+            <span>Sneakers</span>
+          </a>
+          <a href="deals.html?cat=Fashion" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/product-backpack.jpg" alt="Backpacks"></span>
+            <span>Backpacks</span>
+          </a>
+          <a href="deals.html?cat=Home+%26+Kitchen" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/hero-home-living.jpg" alt="Home & Kitchen"></span>
+            <span>Kitchen</span>
+          </a>
+          <a href="deals.html?cat=Gaming" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/box2-image2.jpeg" alt="Gaming"></span>
+            <span>Gaming</span>
+          </a>
+          <a href="deals.html?cat=Beauty" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/image4-box.jpeg" alt="Beauty"></span>
+            <span>Beauty</span>
+          </a>
+          <a href="deals.html?cat=Gifts+%26+Toys" class="amz-dept-bubble">
+            <span class="amz-dept-circle"><img src="images/box3-image.jpeg" alt="Gifts"></span>
+            <span>Gift Boxes</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Row 2: Gaming, Beauty, Gifts & Customer Support -->
+      <section class="amz-card-grid-4" aria-label="Gaming, Beauty and Customer Care">
+        <article class="amz-cat-card">
+          <h2>Get Your Game On</h2>
+          <img src="images/box2-image2.jpeg" alt="Gaming Setup" class="amz-single-img">
+          <a href="deals.html?cat=Gaming" class="amz-card-link">Shop gaming gear</a>
+        </article>
+
+        <article class="amz-cat-card">
+          <h2>Beauty &amp; Skincare Picks</h2>
+          <div class="amz-quad-grid">
+            <a href="deals.html?cat=Beauty" class="amz-quad-item">
+              <img src="images/image4-box.jpeg" alt="Organic Skincare">
+              <span>Botanical Serums</span>
+            </a>
+            <a href="deals.html?cat=Beauty" class="amz-quad-item">
+              <img src="images/amazon3.jpg" alt="K-Beauty Combo">
+              <span>K-Beauty Glow</span>
+            </a>
+            <a href="deals.html?cat=Beauty" class="amz-quad-item">
+              <img src="images/image4-box.jpeg" alt="Vegan Lipsticks">
+              <span>Vegan Lip Care</span>
+            </a>
+            <a href="deals.html?cat=Beauty" class="amz-quad-item">
+              <img src="images/amazon3.jpg" alt="Eye Palettes">
+              <span>Makeup Brushes</span>
+            </a>
+          </div>
+          <a href="deals.html?cat=Beauty" class="amz-card-link">Shop beauty picks</a>
+        </article>
+
+        <article class="amz-cat-card">
+          <h2>Gifts &amp; Everyday Carry</h2>
+          <div class="amz-quad-grid">
+            <a href="deals.html?cat=Gifts+%26+Toys" class="amz-quad-item">
+              <img src="images/box3-image.jpeg" alt="Tech & Leather Gift Box">
+              <span>Curated Hampers</span>
+            </a>
+            <a href="deals.html?cat=Fashion" class="amz-quad-item">
+              <img src="images/product-backpack.jpg" alt="Laptop Backpacks">
+              <span>Laptop Bags</span>
+            </a>
+            <a href="deals.html?cat=Electronics" class="amz-quad-item">
+              <img src="images/hero-image..jpeg" alt="Travel Carry">
+              <span>Travel Essentials</span>
+            </a>
+            <a href="order.html" class="amz-quad-item">
+              <img src="images/product-smartwatch.jpg" alt="Track Orders">
+              <span>Track Orders</span>
+            </a>
+          </div>
+          <a href="deals.html?cat=Gifts+%26+Toys" class="amz-card-link">Shop gifts &amp; bags</a>
+        </article>
+
+        <article class="amz-cat-card">
+          <h2>24×7 Customer Service</h2>
+          <div class="amz-cs-quick-box">
+            <i class="fa-solid fa-headset"></i>
+            <p class="small">Got a late delivery, damaged product, or refund question? Submit a complaint ticket and track resolution in real time.</p>
+            <a href="complaint.html" class="amz-btn-primary amz-btn-full">File a Complaint / Help</a>
+          </div>
+          <a href="order.html" class="amz-card-link">Go to Returns &amp; Orders</a>
+        </article>
+      </section>
+
+      <!-- Horizontal Lightning Deals Strip -->
+      <section class="amz-strip-card" aria-label="Today's Lightning Deals">
+        <div class="amz-strip-head">
+          <h2>Today's Deals — Up to 50% off</h2>
+          <a href="deals.html">See all deals</a>
+        </div>
+        <div class="amz-strip-wrapper">
+          <button type="button" id="amz-strip-left" class="amz-strip-arrow left" aria-label="Scroll deals left">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div id="amz-home-deals-track" class="amz-strip-track"></div>
+          <button type="button" id="amz-strip-right" class="amz-strip-arrow right" aria-label="Scroll deals right">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mid-Page Promotional Lifestyle Banner -->
+      <section class="amz-mid-banner" aria-label="Home and Kitchen Featured Promo">
+        <img src="images/hero-home-living.jpg" alt="Barista Espresso & Kitchen Collection">
+        <div class="amz-mid-banner-overlay">
+          <span class="amz-hero-tag">Prime Exclusive</span>
+          <h2>Upgrade Your Kitchen &amp; Morning Coffee Ritual</h2>
+          <p>Save up to 40% on stainless steel espresso makers, kettles, and non-stick cookware.</p>
+          <a href="deals.html?cat=Home+%26+Kitchen" class="amz-btn-primary">Shop Home &amp; Kitchen</a>
+        </div>
+      </section>
+
+      <!-- Best Sellers Product Grid (8 cards) -->
+      <section class="amz-strip-card" aria-label="Best Sellers">
+        <div class="amz-strip-head">
+          <h2>Best Sellers on Amazon</h2>
+          <a href="deals.html">Explore all 15 products</a>
+        </div>
+        <div id="amz-home-bestsellers" class="amz-product-grid"></div>
+      </section>
     </div>
-    <footer>
-        <div class="foot-panel1 border">
-            Back To Home
-        </div>
-        <div class="foot-panel2">
-            
-            <ul>
-                <h5>Get to Know Us</h5>
-                <a>About Amazon</a>
-                <a>Careers</a>
-                <a>Press Releases</a>
-                <a>Amazon Science</a>
-            </ul>
-            <ul>
-                <h5>Connect with us</h5>
-                <a>Facebook</a>
-                <a>Twitter</a>
-                <a>Instagram</a>
-                
-            </ul>
-            <ul>
-                <h5>Make money with us</h5>
-                <a>Sell on amazon</a>
-                <a>Protect and build your brand</a>
-                <a>Sell under amazon</a>
-                <a>Amazon global selling</a>
-                <a>Supply to amazon</a>
-                <a>Amazon pay on merchants</a>
-            </ul>
-            <ul>
-                <h5>Let us help</h5>
-                <a>Your account</a>
-                <a>Returns centre</a>
-                <a>Recall and safety</a>
-                <a>Help</a>
-            </ul>
-        </div>
-        <div class="panel-logo1">
-            <div class="a-logo" ></div>
-        </div>
-        <div class="panel-condition">
-            <div class="pages"></div>
-                <a>Conditions of use</a>
-                <a>Privacy notice</a>
-                <a>Customer helth data privacy</a>
-                <a>Your ads privacy option</a>
-            </div>
-        </div>
-        <div class="copywrite">
-            © 1996-2026, Amazon.com, Inc. or its affiliates
-        </div>
+  </main>
 
-    </footer>
-    
+  <!-- Personalized Recommendation Strip -->
+  <section class="amz-rec-strip" id="amz-home-rec-strip">
+    <p>See personalized recommendations</p>
+    <a href="signin.html" class="amz-btn-primary">Sign in</a>
+    <p class="small">New customer? <a href="signin.html?mode=register">Start here.</a></p>
+  </section>
+
+  <!-- Authentic Amazon Footer -->
+  <footer class="amz-footer">
+    <div class="amz-footer-top" data-back-to-top role="button" tabindex="0">Back to top</div>
+    <div class="amz-footer-links">
+      <div class="amz-footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="index.html">About Amazon</a>
+        <a href="deals.html">Today's Deals</a>
+        <a href="deals.html?cat=Electronics">Amazon Tech</a>
+        <a href="deals.html?cat=Fashion">Amazon Fashion</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Shop with Us</h4>
+        <a href="cart.html">Your Shopping Cart</a>
+        <a href="order.html">Your Orders</a>
+        <a href="deals.html?cat=Home+%26+Kitchen">Home &amp; Kitchen</a>
+        <a href="deals.html?cat=Gaming">Gaming Store</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Your Account</h4>
+        <a href="signin.html">Sign In</a>
+        <a href="signin.html?mode=register">Create Account</a>
+        <a href="order.html">Returns &amp; Replacements</a>
+        <a href="order.html">Track Package</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="complaint.html">Customer Service</a>
+        <a href="complaint.html#file-complaint">File a Complaint</a>
+        <a href="complaint.html#faq">Refunds &amp; Help FAQ</a>
+        <a href="order.html">Manage Your Orders</a>
+      </div>
+    </div>
+    <div class="amz-footer-mid">
+      <a href="index.html"><img src="images/a--logo.jpeg" alt="Amazon"></a>
+      <span class="amz-footer-pill"><i class="fa-solid fa-globe"></i> English</span>
+      <span class="amz-footer-pill">🇮🇳 India</span>
+    </div>
+    <div class="amz-footer-bottom">
+      <div class="amz-footer-legal-links">
+        <a href="complaint.html">Conditions of Use</a>
+        <a href="complaint.html">Privacy Notice</a>
+        <a href="complaint.html">Consumer Health Data Privacy</a>
+        <a href="complaint.html">Your Ads Privacy Choices</a>
+      </div>
+      <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

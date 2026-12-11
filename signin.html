@@ -1,89 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIGN IN</title>
-    <style>
-   *
-   {
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
-    
-   }  
-   
-   body{
-    font-family: Arial;
-    background:#eaf0f6;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-   }
-
-   .login-box
-   {
-    background:white;
-    width: 380px;
-    padding: 35px;
-    border-radius:12px;
-    box-shadow: 0 5px 20px #999;
-   }
-
-   .login-box h1{
-    text-align: center;
-    color: #142d45;
-    margin-bottom: 25px;
-   }
-
-   .login-box p{
-    text-align: center;
-    margin-bottom: 25px;
-   }
-   h1{
-    color: #194772;
-   }
-   label{
-    display: block;
-    margin: 12px 0 7px;
-   }
-
-   input{
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #aaa;
-    border-radius:5px;
-   }
-
-   button{
-    width: 100%;
-    padding: 12px;
-    margin-top: 20px;
-    background: #142d45;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-   }
-
-   button:hover{
-    background: #e5a900;
-   }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Sign-In</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="login box">
-        <h1>Welcome Back</h1>
-        <p>Sign in to your account</p>
-        <form>
-            <label>Email address</label>
-            <input type="email" placeholder="Enter your email" required>
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password" required>
-            <button type="submit">Sign In</button>
-        </form>
-        <p>New here?<a href="#">Create Account</a></p>
+<body data-page="signin" class="amz-auth-page">
+
+  <header class="amz-auth-header">
+    <a href="index.html" class="amz-auth-logo" aria-label="Back to Amazon Home">
+      <img src="images/amazn,logo.jpeg" alt="Amazon">
+      <span>.in</span>
+    </a>
+  </header>
+
+  <main class="amz-auth-wrap">
+    <section class="amz-auth-card" aria-labelledby="amz-auth-title">
+      <h1 id="amz-auth-title">Sign in</h1>
+
+      <div id="amz-auth-error" class="amz-auth-error hidden" role="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          <strong>There was a problem</strong>
+          <div id="amz-auth-error-msg"></div>
+        </div>
+      </div>
+
+      <form id="amz-auth-form" class="amz-form-stack" novalidate>
+        <div id="amz-auth-name-group" class="hidden">
+          <label for="amz-auth-name">
+            Your name
+            <input id="amz-auth-name" type="text" placeholder="First and last name" autocomplete="name">
+          </label>
+        </div>
+
+        <label for="amz-auth-email">
+          Email or mobile phone number
+          <input id="amz-auth-email" type="text" placeholder="e.g. surya@example.com or +91 9876543210" autocomplete="email" required>
+        </label>
+
+        <label for="amz-auth-password">
+          Password
+          <div class="amz-pass-wrap">
+            <input id="amz-auth-password" type="password" placeholder="At least 6 characters" autocomplete="current-password" required>
+            <button type="button" id="amz-pass-toggle" class="amz-pass-toggle">Show</button>
+          </div>
+        </label>
+
+        <label class="amz-auth-check-row" style="flex-direction: row; font-weight: 400;">
+          <input type="checkbox" checked style="width: auto;">
+          <span>Keep me signed in</span>
+        </label>
+
+        <button type="submit" id="amz-auth-submit" class="amz-btn-primary amz-btn-full amz-mt-8" style="border-radius: 8px; padding: 9px 14px;">
+          Sign in
+        </button>
+      </form>
+
+      <div class="amz-demo-box">
+        <span class="amz-muted small">Quick team demo login:</span>
+        <button type="button" id="amz-demo-signin" class="amz-btn-secondary amz-btn-full amz-btn-sm">
+          <i class="fa-solid fa-bolt"></i> Instant Demo Sign-In (Surya Pratap)
+        </button>
+      </div>
+
+      <p class="amz-auth-legal">
+        By continuing, you agree to Amazon's <a href="complaint.html">Conditions of Use</a> and <a href="complaint.html">Privacy Notice</a>.
+      </p>
+
+      <div class="amz-auth-help">
+        <a href="#" id="amz-need-help-toggle"><i class="fa-solid fa-caret-right"></i> Need help?</a>
+        <div id="amz-need-help-list" class="amz-auth-help-list hidden">
+          <a href="complaint.html">Forgot your password?</a>
+          <a href="complaint.html#file-complaint">Other issues with Sign-In (Contact Support)</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="amz-auth-divider">
+      <span id="amz-auth-divider-text">New to Amazon?</span>
     </div>
+
+    <button type="button" id="amz-auth-switch" class="amz-btn-secondary amz-btn-full" style="padding: 9px 14px;">
+      Create your Amazon account
+    </button>
+  </main>
+
+  <footer class="amz-auth-footer">
+    <div class="amz-auth-footer-links">
+      <a href="complaint.html">Conditions of Use</a>
+      <a href="complaint.html">Privacy Notice</a>
+      <a href="complaint.html">Help &amp; Complaints</a>
+    </div>
+    <p class="amz-muted">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon.in Shopping Cart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cart">
+
+  <!-- Shared Amazon Header -->
+  <header class="amz-header">
+    <nav class="amz-navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="amz-nav-box amz-nav-logo" aria-label="Amazon Home">
+        <img src="images/a--logo.jpeg" alt="Amazon" class="amz-logo-img">
+        <span class="amz-logo-in">.in</span>
+      </a>
+
+      <button type="button" class="amz-nav-box amz-nav-deliver" data-open-location>
+        <span class="amz-deliver-top">Deliver to</span>
+        <span class="amz-deliver-bottom">
+          <i class="fa-solid fa-location-dot"></i>
+          <span data-location-text>India 462001</span>
+        </span>
+      </button>
+
+      <div class="amz-search-wrap">
+        <form id="amz-search-form" class="amz-search-form" role="search">
+          <select id="amz-search-category" class="amz-search-select" aria-label="Search department">
+            <option value="All">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Gifts &amp; Toys">Gifts &amp; Toys</option>
+          </select>
+          <input id="amz-search-input" class="amz-search-input" type="search" placeholder="Search Amazon.in" autocomplete="off">
+          <button type="submit" class="amz-search-btn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <div id="amz-search-suggestions" class="amz-search-suggestions"></div>
+      </div>
+
+      <div class="amz-nav-box amz-nav-lang">
+        <span aria-hidden="true">🇮🇳</span>
+        <span>EN</span>
+      </div>
+
+      <div class="amz-account-wrap">
+        <a href="signin.html" class="amz-nav-box">
+          <span class="amz-nav-kicker" data-user-greeting>Hello, sign in</span>
+          <span class="amz-nav-strong">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+        </a>
+        <div class="amz-account-popover">
+          <div data-account-action></div>
+          <div class="amz-pop-links">
+            <a href="order.html">Your Orders</a>
+            <a href="cart.html">Your Shopping Cart</a>
+            <a href="complaint.html">Customer Service &amp; Complaints</a>
+            <a href="deals.html">Today's Deals</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="order.html" class="amz-nav-box">
+        <span class="amz-nav-kicker">Returns</span>
+        <span class="amz-nav-strong">&amp; Orders</span>
+      </a>
+
+      <a href="cart.html" class="amz-nav-box amz-cart-link" aria-label="Shopping Cart">
+        <span class="amz-cart-icon-wrap">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="amz-cart-badge" data-cart-count>0</span>
+        </span>
+        <span class="amz-nav-strong">Cart</span>
+      </a>
+    </nav>
+
+    <div class="amz-subnav">
+      <div class="amz-subnav-left">
+        <button type="button" class="amz-subnav-all" data-open-drawer>
+          <i class="fa-solid fa-bars"></i> All
+        </button>
+        <div class="amz-subnav-links">
+          <a href="deals.html">Today's Deals</a>
+          <a href="deals.html?cat=Fashion">Fashion</a>
+          <a href="deals.html?cat=Electronics">Electronics</a>
+          <a href="deals.html?cat=Home+%26+Kitchen">Home &amp; Kitchen</a>
+          <a href="deals.html?cat=Gaming">Gaming</a>
+          <a href="deals.html?cat=Beauty">Beauty</a>
+          <a href="complaint.html">Customer Service</a>
+          <a href="complaint.html#file-complaint">File a Complaint</a>
+          <a href="order.html">Your Orders</a>
+        </div>
+      </div>
+      <a href="deals.html?cat=Electronics" class="amz-subnav-right">Shop Great Deals in Electronics</a>
+    </div>
+  </header>
+
+  <main class="amz-cart-layout">
+    <!-- Left Column: Cart & Saved For Later -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <section class="amz-cart-panel" aria-label="Shopping Cart">
+        <div class="amz-cart-panel-head">
+          <div>
+            <h1>Shopping Cart</h1>
+            <button type="button" id="amz-deselect-all" class="amz-link-btn">Deselect all items</button>
+          </div>
+          <span class="amz-muted small">Price</span>
+        </div>
+
+        <div id="amz-cart-items-wrap"></div>
+
+        <div id="amz-bottom-subtotal" class="amz-cart-bottom-sub"></div>
+      </section>
+
+      <section class="amz-cart-panel" aria-label="Saved for Later">
+        <h2 style="font-size: 1.3rem; font-weight: 500;">Saved for later</h2>
+        <div id="amz-saved-items-wrap" class="amz-saved-grid"></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Checkout Summary -->
+    <aside class="amz-cart-sidebar" aria-label="Order Summary">
+      <div class="amz-cart-panel">
+        <div id="amz-free-delivery-msg" class="amz-free-deliv"></div>
+
+        <div class="amz-sidebar-sub">
+          Subtotal (<span id="amz-summary-count">0</span> items):
+          <strong id="amz-summary-total">₹0</strong>
+        </div>
+
+        <button type="button" id="amz-proceed-checkout" class="amz-btn-primary amz-btn-full" style="padding: 10px 14px;">
+          Proceed to Buy
+        </button>
+
+        <hr class="amz-hr">
+
+        <div>
+          <span class="small"><strong>Apply Promo Code</strong> (try <code>AMAZON10</code> or <code>PRIME50</code>)</span>
+          <form id="amz-coupon-form" class="amz-coupon-form">
+            <input id="amz-coupon-input" type="text" placeholder="Enter promo code">
+            <button type="submit" class="amz-btn-secondary amz-btn-sm">Apply</button>
+          </form>
+          <div id="amz-coupon-applied" class="amz-coupon-badge hidden"></div>
+        </div>
+      </div>
+
+      <div class="amz-cart-panel">
+        <h3 style="font-size: 0.96rem; margin-bottom: 6px;">100% Purchase Protection</h3>
+        <p class="amz-muted small">Original products, easy 10-day returns, and 24×7 help via <a href="complaint.html">Customer Service</a>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="amz-footer">
+    <div class="amz-footer-top" data-back-to-top role="button" tabindex="0">Back to top</div>
+    <div class="amz-footer-links">
+      <div class="amz-footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="index.html">About Amazon</a>
+        <a href="deals.html">Today's Deals</a>
+        <a href="deals.html?cat=Electronics">Amazon Tech</a>
+        <a href="deals.html?cat=Fashion">Amazon Fashion</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Shop with Us</h4>
+        <a href="cart.html">Your Shopping Cart</a>
+        <a href="order.html">Your Orders</a>
+        <a href="deals.html?cat=Gaming">Gaming Store</a>
+        <a href="deals.html?cat=Beauty">Beauty Store</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Your Account</h4>
+        <a href="signin.html">Sign In</a>
+        <a href="signin.html?mode=register">Create Account</a>
+        <a href="order.html">Returns &amp; Replacements</a>
+        <a href="order.html">Track Package</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="complaint.html">Customer Service</a>
+        <a href="complaint.html#file-complaint">File a Complaint</a>
+        <a href="complaint.html#faq">Refunds &amp; Help FAQ</a>
+        <a href="order.html">Manage Your Orders</a>
+      </div>
+    </div>
+    <div class="amz-footer-mid">
+      <a href="index.html"><img src="images/a--logo.jpeg" alt="Amazon"></a>
+      <span class="amz-footer-pill"><i class="fa-solid fa-globe"></i> English</span>
+      <span class="amz-footer-pill">🇮🇳 India</span>
+    </div>
+    <div class="amz-footer-bottom">
+      <div class="amz-footer-legal-links">
+        <a href="complaint.html">Conditions of Use</a>
+        <a href="complaint.html">Privacy Notice</a>
+        <a href="complaint.html">Consumer Health Data Privacy</a>
+        <a href="complaint.html">Your Ads Privacy Choices</a>
+      </div>
+      <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,364 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Orders</title>
-    <link rel="stylesheet" href="orders.css">
-    <style>
-        * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f4f6;
-    color: #222;
-}
-
-/* Header */
-
-header {
-    background: #131921;
-    color: white;
-    padding: 20px 6%;
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-header h2 {
-    margin-right: auto;
-    color: #ffb84d;
-}
-
-header a {
-    color: white;
-    text-decoration: none;
-}
-
-/* Main Container */
-
-.container {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 20px;
-}
-
-.container h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #666;
-    margin-bottom: 25px;
-}
-
-/* Navigation */
-
-.order-nav {
-    display: flex;
-    gap: 30px;
-    background: white;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-}
-
-.order-nav a {
-    color: #176b87;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.order-nav a:hover {
-    color: #e99b16;
-}
-
-/* Sections */
-
-section {
-    margin-bottom: 35px;
-}
-
-section h2 {
-    margin-bottom: 18px;
-}
-
-/* Order Card */
-
-.order-card {
-    background: white;
-    padding: 25px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-}
-
-.order-info {
-    display: inline-block;
-    margin-right: 55px;
-    margin-bottom: 20px;
-}
-
-.order-info p {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 6px;
-}
-
-.status {
-    color: green;
-    font-weight: bold;
-}
-
-/* Product */
-
-.product {
-    display: flex;
-    gap: 25px;
-    border-top: 1px solid #ddd;
-    padding-top: 22px;
-    align-items: center;
-}
-
-.product img {
-    width: 130px;
-    height: 130px;
-    object-fit: contain;
-}
-
-.product h3 {
-    margin-bottom: 10px;
-}
-
-.product p {
-    margin: 7px 0;
-    color: #555;
-}
-
-.price {
-    font-weight: bold;
-}
-
-/* Buttons */
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-}
-
-button {
-    background: #ffd814;
-    border: 1px solid #f0c14b;
-    padding: 11px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #f3c000;
-}
-
-.secondary {
-    background: white;
-    border: 1px solid #aaa;
-}
-
-/* Other Cards */
-
-.info-card {
-    background: white;
-    padding: 25px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-}
-
-.info-card p {
-    margin: 12px 0;
-    color: #666;
-}
-
-.info-card a {
-    color: #16718c;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.refund-status {
-    color: green;
-    font-weight: bold;
-}
-
-/* Footer */
-
-footer {
-    background: #131921;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-footer a {
-    display: inline-block;
-    color: white;
-    margin-top: 12px;
-}
-
-/* Responsive Design */
-
-@media (max-width: 600px) {
-
-    header {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .container {
-        padding: 12px;
-    }
-
-    .order-info {
-        margin-right: 18px;
-    }
-
-    .product {
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .product img {
-        width: 100px;
-        height: 100px;
-    }
-
-    .buttons {
-        flex-direction: column;
-    }
-
-    .buttons button {
-        width: 100%;
-    }
-
-    .order-nav {
-        gap: 15px;
-    }
-}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Orders — Amazon.in</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
 </head>
+<body data-page="orders">
 
-<body>
+  <!-- Shared Amazon Header -->
+  <header class="amz-header">
+    <nav class="amz-navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="amz-nav-box amz-nav-logo" aria-label="Amazon Home">
+        <img src="images/a--logo.jpeg" alt="Amazon" class="amz-logo-img">
+        <span class="amz-logo-in">.in</span>
+      </a>
 
-    <!-- Header -->
-    <header>
-        <h2>My Amazon</h2>
-        <a href="index.html">Home</a>
-        <a href="index.html">Continue Shopping</a>
-    </header>
+      <button type="button" class="amz-nav-box amz-nav-deliver" data-open-location>
+        <span class="amz-deliver-top">Deliver to</span>
+        <span class="amz-deliver-bottom">
+          <i class="fa-solid fa-location-dot"></i>
+          <span data-location-text>India 462001</span>
+        </span>
+      </button>
 
-    <main class="container">
+      <div class="amz-search-wrap">
+        <form id="amz-search-form" class="amz-search-form" role="search">
+          <select id="amz-search-category" class="amz-search-select" aria-label="Search department">
+            <option value="All">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Gifts &amp; Toys">Gifts &amp; Toys</option>
+          </select>
+          <input id="amz-search-input" class="amz-search-input" type="search" placeholder="Search Amazon.in" autocomplete="off">
+          <button type="submit" class="amz-search-btn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <div id="amz-search-suggestions" class="amz-search-suggestions"></div>
+      </div>
 
-        <h1>Your Orders</h1>
-        <p class="subtitle">Manage your orders, returns and refunds.</p>
+      <div class="amz-nav-box amz-nav-lang">
+        <span aria-hidden="true">🇮🇳</span>
+        <span>EN</span>
+      </div>
 
-        <!-- Navigation -->
-        <nav class="order-nav">
-            <a href="#orders">Your Orders</a>
-            <a href="#returns">Returns</a>
-            <a href="#refunds">Refunds</a>
-            <a href="#support">Help & Support</a>
-        </nav>
+      <div class="amz-account-wrap">
+        <a href="signin.html" class="amz-nav-box">
+          <span class="amz-nav-kicker" data-user-greeting>Hello, sign in</span>
+          <span class="amz-nav-strong">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+        </a>
+        <div class="amz-account-popover">
+          <div data-account-action></div>
+          <div class="amz-pop-links">
+            <a href="order.html">Your Orders</a>
+            <a href="cart.html">Your Shopping Cart</a>
+            <a href="complaint.html">Customer Service &amp; Complaints</a>
+            <a href="deals.html">Today's Deals</a>
+          </div>
+        </div>
+      </div>
 
-        <!-- Order History -->
-        <section id="orders">
-            <h2>Order History</h2>
+      <a href="order.html" class="amz-nav-box">
+        <span class="amz-nav-kicker">Returns</span>
+        <span class="amz-nav-strong">&amp; Orders</span>
+      </a>
 
-            <div class="order-card">
+      <a href="cart.html" class="amz-nav-box amz-cart-link" aria-label="Shopping Cart">
+        <span class="amz-cart-icon-wrap">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="amz-cart-badge" data-cart-count>0</span>
+        </span>
+        <span class="amz-nav-strong">Cart</span>
+      </a>
+    </nav>
 
-                <div class="order-info">
-                    <p>ORDER PLACED</p>
-                    <h4>10 December 2026</h4>
-                </div>
+    <div class="amz-subnav">
+      <div class="amz-subnav-left">
+        <button type="button" class="amz-subnav-all" data-open-drawer>
+          <i class="fa-solid fa-bars"></i> All
+        </button>
+        <div class="amz-subnav-links">
+          <a href="deals.html">Today's Deals</a>
+          <a href="deals.html?cat=Fashion">Fashion</a>
+          <a href="deals.html?cat=Electronics">Electronics</a>
+          <a href="deals.html?cat=Home+%26+Kitchen">Home &amp; Kitchen</a>
+          <a href="deals.html?cat=Gaming">Gaming</a>
+          <a href="deals.html?cat=Beauty">Beauty</a>
+          <a href="complaint.html">Customer Service</a>
+          <a href="complaint.html#file-complaint">File a Complaint</a>
+          <a href="order.html" class="active">Your Orders</a>
+        </div>
+      </div>
+      <a href="deals.html?cat=Electronics" class="amz-subnav-right">Shop Great Deals in Electronics</a>
+    </div>
+  </header>
 
-                <div class="order-info">
-                    <p>ORDER ID</p>
-                    <h4>#ORD123456</h4>
-                </div>
+  <main class="amz-page-container">
+    <nav class="amz-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> &rsaquo; <a href="signin.html">Your Account</a> &rsaquo; <span>Your Orders</span>
+    </nav>
 
-                <div class="order-info">
-                    <p>TOTAL</p>
-                    <h4>₹1,499</h4>
-                </div>
+    <div class="amz-orders-top">
+      <h1>Your Orders</h1>
+      <form id="amz-order-search-form" class="amz-order-search-form">
+        <input id="amz-order-search" type="search" placeholder="Search all orders or Order ID...">
+        <button type="submit" class="amz-btn-secondary">Search Orders</button>
+      </form>
+    </div>
 
-                <span class="status">Delivered</span>
+    <div class="amz-order-tabs" role="tablist">
+      <button type="button" class="amz-order-tab active" data-order-tab="all">Orders</button>
+      <button type="button" class="amz-order-tab" data-order-tab="pending">Not Yet Shipped &amp; In Transit</button>
+      <button type="button" class="amz-order-tab" data-order-tab="delivered">Delivered</button>
+      <button type="button" class="amz-order-tab" data-order-tab="cancelled">Cancelled Orders</button>
+    </div>
 
-                <div class="product">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTekNEc_pNorurlQmJySqmENHJpyMYL6NuotbwBiR_Z8g&s=10" alt="Headphones">
+    <div class="amz-order-count-row">
+      <strong id="amz-order-count-badge">3 orders</strong> placed in 2026 •
+      <a href="complaint.html">Need help with an order or refund?</a>
+    </div>
 
-                    <div>
-                        <h3>Wireless Headphones</h3>
-                        <p>Colour: Black</p>
-                        <p>Quantity: 1</p>
-                        <p class="price">₹1,499</p>
-                    </div>
-                </div>
+    <section id="amz-orders-list" aria-label="Order History"></section>
+  </main>
 
-                <div class="buttons">
-                    <button>Track Order</button>
-                    <button class="secondary">Return Item</button>
-                    <button class="secondary">View Details</button>
-                </div>
+  <footer class="amz-footer">
+    <div class="amz-footer-top" data-back-to-top role="button" tabindex="0">Back to top</div>
+    <div class="amz-footer-links">
+      <div class="amz-footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="index.html">About Amazon</a>
+        <a href="deals.html">Today's Deals</a>
+        <a href="deals.html?cat=Electronics">Amazon Tech</a>
+        <a href="deals.html?cat=Fashion">Amazon Fashion</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Shop with Us</h4>
+        <a href="cart.html">Your Shopping Cart</a>
+        <a href="order.html">Your Orders</a>
+        <a href="deals.html?cat=Gaming">Gaming Store</a>
+        <a href="deals.html?cat=Beauty">Beauty Store</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Your Account</h4>
+        <a href="signin.html">Sign In</a>
+        <a href="signin.html?mode=register">Create Account</a>
+        <a href="order.html">Returns &amp; Replacements</a>
+        <a href="order.html">Track Package</a>
+      </div>
+      <div class="amz-footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="complaint.html">Customer Service</a>
+        <a href="complaint.html#file-complaint">File a Complaint</a>
+        <a href="complaint.html#faq">Refunds &amp; Help FAQ</a>
+        <a href="order.html">Manage Your Orders</a>
+      </div>
+    </div>
+    <div class="amz-footer-mid">
+      <a href="index.html"><img src="images/a--logo.jpeg" alt="Amazon"></a>
+      <span class="amz-footer-pill"><i class="fa-solid fa-globe"></i> English</span>
+      <span class="amz-footer-pill">🇮🇳 India</span>
+    </div>
+    <div class="amz-footer-bottom">
+      <div class="amz-footer-legal-links">
+        <a href="complaint.html">Conditions of Use</a>
+        <a href="complaint.html">Privacy Notice</a>
+        <a href="complaint.html">Consumer Health Data Privacy</a>
+        <a href="complaint.html">Your Ads Privacy Choices</a>
+      </div>
+      <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
 
-            </div>
-        </section>
-
-        <!-- Returns -->
-        <section id="returns">
-            <h2>Returns & Replacements</h2>
-
-            <div class="info-card">
-                <h3>Easy Returns</h3>
-                <p>Return or replace eligible products easily.</p>
-                <a href="#orders">View Your Orders</a>
-            </div>
-        </section>
-
-        <!-- Refunds -->
-        <section id="refunds">
-            <h2>Refund Status</h2>
-
-            <div class="info-card">
-                <h3>Refund Information</h3>
-                <p>Check the status of your refund requests.</p>
-                <span class="refund-status">No Pending Refunds</span>
-            </div>
-        </section>
-
-        <!-- Customer Support -->
-        <section id="support">
-            <h2>Help & Support</h2>
-
-            <div class="info-card">
-                <h3>Need Help With Your Order?</h3>
-                <p>Our customer support team is here to help you.</p>
-                <a href="mailto:support@example.com">
-                    Contact Customer Support
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 My Amazon | All Rights Reserved</p>
-        <a href="index.html">Back to Home</a>
-    </footer>
-
+  <script src="app.js"></script>
 </body>
 </html>
